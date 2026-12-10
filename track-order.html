@@ -1,0 +1,759 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Track Your Order | Akwaaba Kitchen</title>
+
+    <meta name="description" content="Track your Akwaaba Kitchen order in real time.">
+
+    <meta name="theme-color" content="#124638">
+
+    <link rel="stylesheet" href="assets/style.css">
+
+    <style>
+        :root {
+            --tracking-green: #124638;
+            --tracking-green-light: #e9f5ef;
+            --tracking-gold: #b28b42;
+            --tracking-border: #e8ddca;
+            --tracking-muted: #777;
+            --tracking-bg: #f8f4e9;
+            --tracking-white: #fffdf8;
+            --tracking-red: #a33c2d;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--tracking-bg);
+            color: #263b33;
+        }
+
+        .tracking-wrap {
+            max-width: 850px;
+            margin: 45px auto;
+            padding: 0 20px 60px;
+        }
+
+        .tracking-card {
+            background: var(--tracking-white);
+            border: 1px solid var(--tracking-border);
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 10px 35px rgba(25, 60, 48, .07);
+        }
+
+        .tracking-kicker {
+            letter-spacing: .16em;
+            font-size: .72rem;
+            font-weight: 800;
+            color: #14745c;
+        }
+
+        .tracking-number {
+            font-size: clamp(1.5rem, 4vw, 2.3rem);
+            margin: 10px 0 22px;
+            overflow-wrap: anywhere;
+        }
+
+        .tracking-status {
+            display: inline-flex;
+            align-items: center;
+            padding: 10px 17px;
+            border-radius: 999px;
+            background: var(--tracking-green-light);
+            color: var(--tracking-green);
+            font-weight: 800;
+            text-transform: capitalize;
+        }
+
+        .tracking-status.cancelled {
+            background: #fff0eb;
+            color: var(--tracking-red);
+        }
+
+        /* Five-stage order progress */
+
+        .progress-list {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 10px;
+            margin: 30px 0;
+        }
+
+        .progress-step {
+            border-top: 4px solid #ddd4c6;
+            padding-top: 10px;
+            font-size: .78rem;
+            color: var(--tracking-muted);
+            min-width: 0;
+        }
+
+        .progress-step.done {
+            border-color: #16815f;
+            color: #145b43;
+            font-weight: 800;
+        }
+
+        .progress-step.current {
+            color: #124638;
+            font-weight: 900;
+        }
+
+        .progress-step.cancelled-step {
+            border-color: var(--tracking-red);
+            color: var(--tracking-red);
+        }
+
+        .tracking-items {
+            border-top: 1px solid var(--tracking-border);
+            margin-top: 24px;
+            padding-top: 20px;
+        }
+
+        .tracking-items h2 {
+            margin-top: 0;
+            margin-bottom: 18px;
+        }
+
+        .tracking-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0e9df;
+        }
+
+        .tracking-item strong {
+            white-space: nowrap;
+        }
+
+        .tracking-total {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin-top: 20px;
+        }
+
+        .tracking-muted {
+            color: var(--tracking-muted);
+            font-size: .9rem;
+        }
+
+        .tracking-error {
+            padding: 18px;
+            border-radius: 12px;
+            background: #fff2e9;
+            color: #8a3c17;
+            line-height: 1.6;
+        }
+
+        .tracking-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .tracking-actions button,
+        .tracking-actions a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 0;
+            border-radius: 9px;
+            padding: 13px 19px;
+            background: var(--tracking-green);
+            color: white;
+            text-decoration: none;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity .2s ease;
+        }
+
+        .tracking-actions a {
+            background: #eee7dc;
+            color: #263b33;
+        }
+
+        .tracking-actions button:hover,
+        .tracking-actions a:hover {
+            opacity: .85;
+        }
+
+        .tracking-actions button:disabled {
+            opacity: .55;
+            cursor: not-allowed;
+        }
+
+        #lastUpdated {
+            margin-top: 16px;
+        }
+
+        .tracking-loading {
+            padding: 20px 0;
+            color: var(--tracking-muted);
+        }
+
+        .tracking-footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--tracking-muted);
+        }
+
+        .tracking-footer strong {
+            color: var(--tracking-green);
+            letter-spacing: .1em;
+        }
+
+        /* Tablet and mobile */
+
+        @media (max-width: 650px) {
+            .tracking-wrap {
+                margin: 25px auto;
+                padding: 0 14px 40px;
+            }
+
+            .tracking-card {
+                padding: 22px 18px;
+            }
+
+            .progress-list {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 15px 9px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .tracking-number {
+                font-size: 1.55rem;
+            }
+
+            .progress-list {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .progress-step {
+                font-size: .75rem;
+            }
+
+            .tracking-item {
+                font-size: .88rem;
+            }
+
+            .tracking-total {
+                font-size: 1rem;
+            }
+
+            .tracking-actions {
+                flex-direction: column;
+            }
+
+            .tracking-actions button,
+            .tracking-actions a {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="demo-bar">
+        AKWAABA KITCHEN · ORDER TRACKING
+    </div>
+
+    <header class="header">
+        <a class="brand" href="index.html">
+            <span class="brand-mark">AK</span>
+
+            <span>
+                <b>AKWAABA KITCHEN</b>
+                <small>TASTE GHANA. FEEL AT HOME.</small>
+            </span>
+        </a>
+
+        <a class="header-contact" href="index.html">
+            Back to menu
+        </a>
+    </header>
+
+    <main class="tracking-wrap">
+
+        <div class="tracking-card">
+
+            <div class="tracking-kicker">
+                YOUR ORDER · LIVE STATUS
+            </div>
+
+            <h1 class="tracking-number" id="orderNumber">
+                Loading your order…
+            </h1>
+
+            <div id="trackingContent" aria-live="polite">
+                <p class="tracking-loading">
+                    Please wait while we retrieve your order.
+                </p>
+            </div>
+
+            <div class="tracking-actions">
+
+                <button id="refreshTracking" type="button">
+                    Refresh status
+                </button>
+
+                <a href="index.html">
+                    Back to menu
+                </a>
+
+            </div>
+
+            <p class="tracking-muted" id="lastUpdated"></p>
+
+        </div>
+
+    </main>
+
+    <footer class="tracking-footer">
+        <strong>AKWAABA KITCHEN</strong>
+        <p>Thank you for choosing Akwaaba Kitchen.</p>
+    </footer>
+
+    <!-- Supabase configuration -->
+    <script src="assets/supabase-public-config.js"></script>
+
+    <!-- Supabase JavaScript library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+    (function () {
+
+        'use strict';
+
+        // ----------------------------------
+        // DOM ELEMENTS
+        // ----------------------------------
+
+        const content = document.getElementById('trackingContent');
+        const orderNumber = document.getElementById('orderNumber');
+        const lastUpdated = document.getElementById('lastUpdated');
+        const refresh = document.getElementById('refreshTracking');
+
+        // ----------------------------------
+        // TRACKING TOKEN
+        // ----------------------------------
+
+        const token = new URLSearchParams(
+            window.location.search
+        ).get('token') || '';
+
+        // ----------------------------------
+        // SUPABASE CONFIGURATION
+        // ----------------------------------
+
+        const cfg = {
+            url: window.AK_PUBLIC_SUPABASE_URL,
+            key: window.AK_PUBLIC_SUPABASE_KEY
+        };
+
+        let client = null;
+        let isLoading = false;
+        let refreshTimer = null;
+
+        // ----------------------------------
+        // ORDER STATUS LABELS
+        // ----------------------------------
+
+        const labels = {
+            new: 'Received',
+            confirmed: 'Confirmed',
+            preparing: 'Preparing',
+            ready: 'Ready',
+            served: 'Served',
+            cancelled: 'Cancelled'
+        };
+
+        // ----------------------------------
+        // ORDER PROGRESS STAGES
+        // ----------------------------------
+
+        const steps = [
+            'new',
+            'confirmed',
+            'preparing',
+            'ready',
+            'served'
+        ];
+
+        // ----------------------------------
+        // SAFE TEXT HANDLING
+        // ----------------------------------
+
+        function safe(value) {
+
+            return String(value ?? '').replace(
+                /[&<>"']/g,
+                character => ({
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    '"': '&quot;',
+                    "'": '&#39;'
+                })[character]
+            );
+
+        }
+
+        // ----------------------------------
+        // CURRENCY FORMATTING
+        // ----------------------------------
+
+        function money(value) {
+
+            const amount = Number(value);
+
+            if (!Number.isFinite(amount)) {
+                return 'GH₵ 0.00';
+            }
+
+            return 'GH₵ ' + amount.toFixed(2);
+
+        }
+
+        // ----------------------------------
+        // DISPLAY ERROR
+        // ----------------------------------
+
+        function showError(message) {
+
+            orderNumber.textContent = 'Order tracking unavailable';
+
+            content.innerHTML =
+                '<div class="tracking-error">' +
+                    safe(message) +
+                '</div>';
+
+            lastUpdated.textContent = '';
+
+        }
+
+        // ----------------------------------
+        // DISPLAY ORDER PROGRESS
+        // ----------------------------------
+
+        function renderProgress(status) {
+
+            if (status === 'cancelled') {
+
+                return `
+                    <div class="tracking-error">
+                        <strong>Order cancelled</strong>
+                        <p>
+                            This order has been cancelled.
+                            Please contact the restaurant if you need assistance.
+                        </p>
+                    </div>
+                `;
+
+            }
+
+            const current = steps.indexOf(status);
+
+            if (current === -1) {
+
+                return `
+                    <div class="tracking-error">
+                        We are checking the latest status of your order.
+                        Please contact the restaurant if you need assistance.
+                    </div>
+                `;
+
+            }
+
+            return `
+                <div class="progress-list"
+                     role="list"
+                     aria-label="Order progress">
+
+                    ${steps.map((step, index) => {
+
+                        const completed = current >= index;
+                        const active = current === index;
+
+                        const classes = [
+                            'progress-step',
+                            completed ? 'done' : '',
+                            active ? 'current' : ''
+                        ].filter(Boolean).join(' ');
+
+                        return `
+                            <div
+                                class="${classes}"
+                                role="listitem"
+                                ${active ? 'aria-current="step"' : ''}
+                            >
+                                ${labels[step]}
+                            </div>
+                        `;
+
+                    }).join('')}
+
+                </div>
+            `;
+
+        }
+
+        // ----------------------------------
+        // DISPLAY ORDER INFORMATION
+        // ----------------------------------
+
+        function render(order) {
+
+            orderNumber.textContent =
+                order.order_number || 'Your order';
+
+            const status = String(
+                order.status || 'new'
+            ).toLowerCase();
+
+            const statusLabel = labels[status] || status;
+
+            const cancelled = status === 'cancelled';
+
+            const statusClass = cancelled
+                ? 'tracking-status cancelled'
+                : 'tracking-status';
+
+            const items = Array.isArray(order.items)
+                ? order.items
+                : [];
+
+            const placedDate = order.created_at
+                ? new Date(order.created_at)
+                : null;
+
+            const placedText =
+                placedDate && !Number.isNaN(placedDate.getTime())
+                    ? placedDate.toLocaleString()
+                    : 'Date unavailable';
+
+            const itemsHTML = items.length
+
+                ? items.map(item => {
+
+                    const quantity = Number(item.quantity) || 0;
+
+                    return `
+                        <div class="tracking-item">
+
+                            <span>
+                                ${safe(quantity)} × ${safe(item.name)}
+                            </span>
+
+                            <strong>
+                                ${money(item.line_total)}
+                            </strong>
+
+                        </div>
+                    `;
+
+                }).join('')
+
+                : `
+                    <p class="tracking-muted">
+                        Order items are not available.
+                    </p>
+                `;
+
+            content.innerHTML = `
+
+                <div class="${statusClass}">
+                    ${safe(statusLabel)}
+                </div>
+
+                ${renderProgress(status)}
+
+                <p class="tracking-muted">
+                    Placed: ${safe(placedText)}
+                </p>
+
+                <div class="tracking-items">
+
+                    <h2>Order summary</h2>
+
+                    ${itemsHTML}
+
+                    <div class="tracking-total">
+
+                        <span>Total</span>
+
+                        <span>${money(order.total)}</span>
+
+                    </div>
+
+                </div>
+
+            `;
+
+            lastUpdated.textContent =
+                'Last checked: ' +
+                new Date().toLocaleTimeString();
+
+        }
+
+        // ----------------------------------
+        // LOAD ORDER FROM SUPABASE
+        // ----------------------------------
+
+        async function load() {
+
+            if (isLoading) {
+                return;
+            }
+
+            if (!token || !/^[0-9a-f]{64}$/i.test(token)) {
+
+                showError(
+                    'This tracking link is invalid. Please use the link provided with your order.'
+                );
+
+                return;
+
+            }
+
+            if (
+                !window.supabase ||
+                !cfg.url ||
+                !cfg.key
+            ) {
+
+                showError(
+                    'The tracking service is not configured. Please contact the restaurant.'
+                );
+
+                return;
+
+            }
+
+            if (!client) {
+
+                client = window.supabase.createClient(
+                    cfg.url,
+                    cfg.key
+                );
+
+            }
+
+            isLoading = true;
+            refresh.disabled = true;
+            refresh.textContent = 'Refreshing…';
+
+            try {
+
+                const { data, error } = await client.rpc(
+                    'get_order_tracking',
+                    {
+                        p_tracking_token: token
+                    }
+                );
+
+                if (error) {
+                    throw error;
+                }
+
+                const order = Array.isArray(data)
+                    ? data[0]
+                    : data;
+
+                if (!order) {
+
+                    showError(
+                        'We could not find an order for this tracking link. Please check the link or contact the restaurant.'
+                    );
+
+                    return;
+
+                }
+
+                render(order);
+
+            } catch (error) {
+
+                console.error(
+                    'Akwaaba Kitchen tracking error:',
+                    error
+                );
+
+                showError(
+                    'We could not load your order status. Please check your internet connection and try again.'
+                );
+
+            } finally {
+
+                isLoading = false;
+                refresh.disabled = false;
+                refresh.textContent = 'Refresh status';
+
+            }
+
+        }
+
+        // ----------------------------------
+        // MANUAL REFRESH
+        // ----------------------------------
+
+        refresh.addEventListener('click', load);
+
+        // ----------------------------------
+        // INITIAL LOAD
+        // ----------------------------------
+
+        load();
+
+        // ----------------------------------
+        // AUTOMATIC REFRESH EVERY 20 SECONDS
+        // ----------------------------------
+
+        refreshTimer = window.setInterval(
+            load,
+            20000
+        );
+
+        // ----------------------------------
+        // STOP TIMER WHEN PAGE IS CLOSED
+        // ----------------------------------
+
+        window.addEventListener('pagehide', function () {
+
+            if (refreshTimer !== null) {
+
+                window.clearInterval(refreshTimer);
+
+            }
+
+        });
+
+    })();
+    </script>
+
+</body>
+</html>

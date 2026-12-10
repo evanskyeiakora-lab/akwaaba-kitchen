@@ -1,0 +1,40 @@
+AKWAAABA KITCHEN ADMIN V8 - MENU MANAGEMENT
+
+This version adds a Menu Management page to the existing admin foundation.
+
+Features:
+- Add and edit menu items
+- Delete menu items with confirmation
+- Change availability (Available / Sold out)
+- Mark meals as featured
+- Category selection and adding categories
+- Search and filter menu items
+- Price, description, image URL fields
+- Supabase persistence
+
+Before testing CRUD, run the following SQL in Supabase SQL Editor while connected to the Akwaaba Kitchen project:
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.menu_items TO authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.categories TO authenticated;
+GRANT USAGE, SELECT ON SEQUENCE public.menu_items_id_seq TO authenticated;
+GRANT USAGE, SELECT ON SEQUENCE public.categories_id_seq TO authenticated;
+
+These grants allow the authenticated role to perform CRUD operations, but existing Row Level Security policies still restrict writes to active restaurant administrators. Public menu policies remain in place.
+
+Open admin/menu.html using VS Code Live Server, sign in, then use Menu Management.
+Image upload is not yet included; this version accepts an image URL. Supabase Storage upload will be added in a later step after configuring a bucket and policies.
+
+
+V8.1 - DIRECT MEAL IMAGE UPLOAD
+
+The menu form now supports direct image selection and preview. Images upload to the public Supabase Storage bucket named menu-images, and the public image URL is saved in menu_items.image_url. Accepted formats: JPG, PNG, WebP. Maximum file size: 5 MB.
+
+Ensure the menu-images bucket exists and is PUBLIC. Storage upload requires an INSERT policy for authenticated admins. In Supabase SQL Editor, run this policy (adjust only if you already have an equivalent policy):
+
+CREATE POLICY "Authenticated admins can upload menu images"
+ON storage.objects FOR INSERT TO authenticated
+WITH CHECK (bucket_id = 'menu-images');
+
+Public read access is required for customer menu images. If the bucket is public, image URLs generated with getPublicUrl() can be displayed publicly. Do not add broad listing policies unless needed.
+
+New uploads use unique filenames. Editing and replacing an image does not automatically delete the previous Storage file, to avoid accidentally deleting files still referenced elsewhere; old files can be cleaned up later.

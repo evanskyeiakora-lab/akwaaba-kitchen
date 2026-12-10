@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Orders | Akwaaba Kitchen</title><link rel="stylesheet" href="assets/admin.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><style>.orders-toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}.orders-toolbar select,.orders-toolbar button{padding:10px 12px;border:1px solid #ddd5c4;border-radius:9px;background:#fff}.orders-list{display:grid;gap:14px}.order-card{background:#fffdf8;border:1px solid #e5ddcb;border-radius:14px;padding:18px}.order-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.order-head h3{margin:0}.order-meta,.order-lines{color:#647068;line-height:1.7}.order-total{font-weight:800;color:#123d32}.status-select{padding:9px;border:1px solid #ddd5c4;border-radius:8px}.order-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}.empty{padding:28px;text-align:center;color:#68736c}.new-order{border-color:#d8ad52;box-shadow:0 0 0 2px #d8ad5233}</style></head>
+<body class="dashboard-page"><div class="dashboard-shell"><aside class="sidebar"><div class="sidebar-brand"><span class="brand-mark">AK</span><div><strong>Akwaaba Kitchen</strong><small>Restaurant Admin</small></div></div><nav><a href="dashboard.html">▦ &nbsp;Overview</a><a href="menu.html">🍽 &nbsp;Menu Management</a><a class="nav-active" href="orders.html">🧾 &nbsp;Orders</a></nav><div class="sidebar-bottom"><button id="logout-button" class="logout-btn">↪ Sign out</button><a href="../index.html" class="customer-link">View customer menu ↗</a></div></aside><main class="main-content"><header class="topbar"><div><p class="eyebrow">RESTAURANT OPERATIONS</p><h1>Orders</h1></div><div class="admin-user" id="admin-email">Administrator</div></header><div id="orders-message" class="message" role="status">Loading orders…</div>
+    <div class="orders-toolbar">
+        <select id="status-filter">
+            <option value="all">All orders</option>
+            <option value="new">New</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="preparing">Preparing</option>
+            <option value="ready">Ready</option>
+            <option value="served">Served</option>
+            <option value="cancelled">Cancelled</option>
+        </select>
+        <button id="enable-sound" type="button">Enable sound alerts</button>
+        <button id="refresh-orders" type="button">Refresh</button>
+    </div>
+    <section id="orders-list" class="orders-list">
+        <div class="empty">Loading…</div>
+    </section>
+</main>
+</div>
+<audio id="order-chime" preload="auto">
+    <source src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg" type="audio/ogg">
+</audio>
+<script src="assets/orders.js"></script>
+</body>
+</html>

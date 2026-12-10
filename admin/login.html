@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Login | Akwaaba Kitchen</title>
+<link rel="stylesheet" href="assets/admin.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+</head>
+<body class="login-page">
+<main class="login-card">
+<div class="brand-mark">AK</div>
+<p class="eyebrow">RESTAURANT MANAGEMENT</p>
+<h1>Welcome back</h1>
+<p class="subtext">Sign in to manage Akwaaba Kitchen.</p>
+<form id="login-form">
+<label for="email">Email address</label>
+<input id="email" type="email" autocomplete="username" required value="admin@akwaaba.com">
+<label for="password">Password</label>
+<input id="password" type="password" autocomplete="current-password" required placeholder="Your admin password">
+<button type="submit" class="primary-btn" id="login-button">Sign in</button>
+<p id="login-message" class="message" role="status"></p>
+</form>
+<a class="back-link" href="../index.html">← Back to customer menu</a>
+</main>
+<script src="assets/auth.js"></script>
+</body>
+</html>

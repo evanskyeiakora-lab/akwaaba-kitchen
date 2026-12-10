@@ -1,0 +1,15 @@
+AKWAAABA KITCHEN ADMIN FOUNDATION (V7)
+
+This is a dashboard foundation added without modifying the customer menu files.
+
+Setup:
+1. Open admin/config.js.
+2. Paste your Supabase Project URL and Publishable (or legacy anon) key.
+   Do not use a service-role key or database password.
+3. Deploy the folder to the same GitHub Pages site.
+4. Visit /admin/login.html.
+
+Admin login is validated against Supabase Auth and public.restaurant_admins.
+Dashboard overview loads basic order/menu counts. Menu management and order workflow are placeholders for the next development stages.
+
+Important: This is a foundation build. Customer checkout has not yet been migrated to create database-backed orders, so the dashboard may show no orders until that integration is implemented.

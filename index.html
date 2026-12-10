@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akwaaba Kitchen | Digital Menu Demo</title>
+<meta name="description" content="Sample QR digital menu for Akwaaba Kitchen — Taste Ghana. Feel at Home.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="demo-bar">GATHERLINK GHANA · DIGITAL MENU DEMONSTRATION · SAMPLE RESTAURANT</div>
+<header class="header"><a class="brand" href="#top"><span class="brand-mark">AK</span><span><b>AKWAABA KITCHEN</b><small>TASTE GHANA. FEEL AT HOME.</small></span></a><a class="header-contact" href="https://wa.me/233245149126" target="_blank">Contact us <span>↗</span></a></header>
+<main id="top">
+<section class="hero"><div class="hero-copy"><span class="eyebrow">WELCOME · GOOD FOOD, GOOD COMPANY</span><h1>Flavours of Ghana,<br><em>served with love.</em></h1><p>Explore Ghanaian favourites—from jollof and waakye to banku, tilapia, fufu and kelewele—freshly prepared and full of flavour.</p><a href="#menu" class="button">Explore the menu ↓</a><div class="hero-note">Sample menu · Prices are demonstration values</div></div><div class="hero-image"><img src="assets/food/jollof.jpg" alt="Ghanaian jollof rice with chicken"><div class="image-tag">Made fresh, every day</div></div></section>
+<section class="quick-info"><div><span>🍽️</span><b>Ghanaian favourites</b><small>Local classics & more</small></div><div><span>🥬</span><b>Fresh ingredients</b><small>Made with care</small></div><div><span>📱</span><b>Easy menu access</b><small>No app required</small></div></section>
+<section id="menu" class="menu-section"><div class="section-head"><div><span class="eyebrow">OUR MENU</span><h2>Find your favourite</h2><p>Browse our menu by category.</p></div><div class="search"><span>⌕</span><input id="search" type="search" placeholder="Search meals..." aria-label="Search menu"></div></div>
+<div class="category-list" id="categories"><button class="category active" data-cat="All">All Menu</button></div>
+<div class="menu-grid" id="menuGrid"></div><div class="empty" id="empty">No menu items match your search.</div></section>
+<section class="cart-section" id="cart-order">
+<div class="cart-heading"><div><span class="eyebrow">YOUR ORDER</span><h2>Build your order</h2><p>Add dishes from the menu, adjust quantities and review your order here.</p></div><div class="cart-count" id="cartCount">0 items</div></div>
+<div id="cartItems" class="cart-items"><p class="cart-empty">Your cart is empty. Add meals from the menu above.</p></div>
+<div class="cart-total-row"><span>Order total</span><strong id="cartTotal">GH₵ 0</strong></div>
+<div class="cart-actions"><button id="checkoutBtn" class="button checkout-button" disabled>Checkout via WhatsApp ↗</button><button id="cancelOrderBtn" class="button cancel-order-button" disabled>Cancel Order</button></div>
+<small class="cart-note">Demo ordering: checkout opens WhatsApp with your order prepared. No online payment is processed.</small>
+</section>
+<div class="checkout-modal" id="checkoutModal" aria-hidden="true"><div class="checkout-box"><button class="modal-close" id="closeCheckout" aria-label="Close">×</button><span class="eyebrow">WHATSAPP CHECKOUT · DINE-IN</span><h2>Complete your order</h2><label>Your name<input id="customerName" type="text" placeholder="Enter your name"></label><label>Your WhatsApp number<input id="customerPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0241234567 or +233241234567" required><small class="modal-note">We’ll use this number to send updates about your order.</small></label><div id="tableDisplay" class="table-display" style="display:none"><strong id="tableDisplayText"></strong><small>Automatically detected from your table QR code.</small></div><label id="manualTableLabel">Table number<input id="tableNumber" type="text" placeholder="Enter table number"></label><p id="tableDetected" class="modal-note table-detected" style="display:none"></p><label>Additional note<textarea id="orderNote" rows="3" placeholder="Any special instructions? (e.g. no pepper, extra sauce)"></textarea></label><div class="checkout-actions"><button id="cancelCheckout" class="button cancel-checkout-button" type="button">Cancel</button><button id="sendOrder" class="button">Send order to WhatsApp ↗</button></div><p class="modal-note">Your order will be sent to the restaurant through WhatsApp for confirmation.</p></div></div>
+<section class="callout"><div><span class="eyebrow">NEED HELP?</span><h2>Ready to order?</h2><p>Ask our team for recommendations or today's specials.</p></div><a class="button light" href="https://wa.me/233245149126" target="_blank">Chat on WhatsApp ↗</a></section>
+<section class="about"><div><span class="eyebrow">AKWAABA · YOU'RE WELCOME</span><h2>Good food brings us together.</h2><p>Akwaaba Kitchen is a sample restaurant concept celebrating Ghanaian favourites including jollof, waakye, banku and tilapia, fufu, kelewele and red red. This menu is a demonstration of GatherLink Ghana's QR digital menu service.</p></div><div class="hours"><h3>Sample opening hours</h3><p>Monday – Saturday <b>10:00 AM – 10:00 PM</b></p><p>Sunday <b>12:00 PM – 9:00 PM</b></p><small>Demonstration details only.</small></div></section>
+</main><footer><div class="footer-brand">AKWAABA KITCHEN</div><p>Sample restaurant menu · Demonstration prices and content</p><div class="powered">Digital experience by <b>GatherLink Ghana</b> · Every Event Deserves Its Own Digital Home.</div></footer>
+<script src="assets/config.js"></script>
+<script src="assets/supabase-public-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/app.js"></script>
+</body></html>

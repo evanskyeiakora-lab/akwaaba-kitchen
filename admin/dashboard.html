@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard | Akwaaba Kitchen</title>
+<link rel="stylesheet" href="assets/admin.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+</head>
+<body class="dashboard-page">
+<div class="dashboard-shell">
+<aside class="sidebar">
+<div class="sidebar-brand"><span class="brand-mark">AK</span><div><strong>Akwaaba Kitchen</strong><small>Restaurant Admin</small></div></div>
+<nav><a class="nav-active" href="dashboard.html">▦ &nbsp;Overview</a><a href="menu.html">🍽 &nbsp;Menu Management</a><a href="orders.html">🧾 &nbsp;Orders</a><a href="#tables">▤ &nbsp;Tables & QR <span class="coming">Coming next</span></a><a href="#settings">⚙ &nbsp;Settings <span class="coming">Coming next</span></a></nav>
+<div class="sidebar-bottom"><button id="logout-button" class="logout-btn">↪ Sign out</button><a href="../index.html" class="customer-link">View customer menu ↗</a></div>
+</aside>
+<main class="main-content">
+<header class="topbar"><div><p class="eyebrow">OVERVIEW</p><h1>Dashboard</h1></div><div class="admin-user"><span class="user-dot">A</span><span id="admin-email">Administrator</span></div></header>
+<section class="welcome-panel"><div><p class="eyebrow">AKWAAABA KITCHEN</p><h2>Welcome to your restaurant dashboard</h2><p>Manage orders, menu items and your restaurant operations from one place.</p></div><div class="welcome-icon">🍲</div></section>
+<section class="stats-grid">
+<article class="stat-card"><span class="stat-label">Orders today</span><strong id="orders-today">—</strong><span class="stat-note">Today's orders</span></article>
+<article class="stat-card"><span class="stat-label">Pending orders</span><strong id="pending-orders">—</strong><span class="stat-note">Awaiting action</span></article>
+<article class="stat-card"><span class="stat-label">Menu items</span><strong id="menu-count">—</strong><span class="stat-note">Items in database</span></article>
+<article class="stat-card"><span class="stat-label">Sales today</span><strong id="sales-today">GH₵ —</strong><span class="stat-note">Based on saved orders</span></article>
+</section>
+<section class="content-card"><div class="section-heading"><div><h3>Recent orders</h3><p>Your latest customer orders will appear here.</p></div><span class="pill">Live data</span></div><div id="recent-orders" class="empty-state">Loading recent orders…</div></section>
+<div id="dashboard-message" class="message"></div>
+<footer>Akwaaba Kitchen · Taste Ghana. Feel at Home.</footer>
+</main></div>
+<script src="assets/dashboard.js"></script>
+</body>
+</html>
